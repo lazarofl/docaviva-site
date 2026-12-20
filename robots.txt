@@ -1,0 +1,85 @@
+# Landing em validacao (D033): nao indexar no Google nem em agentes de IA.
+#
+# Estrategia:
+# 1) Buscadores (Googlebot, Bingbot etc.) podem rastrear a pagina para LER a meta
+#    tag "noindex" do index.html. Bloquear o Googlebot aqui impediria que ele
+#    visse o noindex e poderia deixar a URL listada sem conteudo se houver links.
+# 2) Crawlers de IA (busca, treinamento e agentes) sao bloqueados explicitamente.
+# 3) Todo o resto tambem e bloqueado por padrao.
+#
+# Para liberar no futuro: trocar este arquivo por "User-agent: *" + "Allow: /" +
+# "Sitemap: ..." e remover as meta tags robots/googlebot/bingbot noindex do index.html.
+
+# --- Buscadores: rastreiam apenas para enxergar o noindex ---
+User-agent: Googlebot
+Allow: /
+
+User-agent: Googlebot-Image
+Allow: /
+
+User-agent: Googlebot-News
+Allow: /
+
+User-agent: Google-InspectionTool
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: BingPreview
+Allow: /
+
+User-agent: DuckDuckBot
+Allow: /
+
+User-agent: YandexBot
+Allow: /
+
+User-agent: Baiduspider
+Allow: /
+
+# --- Crawlers de IA: bloqueados ---
+# OpenAI
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+# Anthropic
+User-agent: ClaudeBot
+User-agent: Claude-User
+User-agent: Claude-SearchBot
+User-agent: anthropic-ai
+# Google (IA/Gemini; Googlebot de busca continua permitido acima)
+User-agent: Google-Extended
+User-agent: Google-CloudVertexBot
+User-agent: GoogleOther
+# Apple (IA)
+User-agent: Applebot-Extended
+# Perplexity
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+# Common Crawl / treinamento
+User-agent: CCBot
+User-agent: cohere-ai
+User-agent: cohere-training-data-crawler
+User-agent: MistralAI-User
+User-agent: AI2Bot
+User-agent: AI2Bot-Dolma
+User-agent: Webz.io
+User-agent: omgili
+User-agent: omgilibot
+User-agent: img2dataset
+# Outros agentes e buscadores de IA
+User-agent: Bytespider
+User-agent: Amazonbot
+User-agent: meta-externalagent
+User-agent: meta-externalfetcher
+User-agent: Diffbot
+User-agent: YouBot
+User-agent: DuckAssistBot
+User-agent: Timpibot
+User-agent: iaskspider
+Disallow: /
+
+# --- Demais robôs: bloqueados por padrão ---
+User-agent: *
+Disallow: /
